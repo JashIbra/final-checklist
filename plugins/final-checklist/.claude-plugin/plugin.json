@@ -1,12 +1,12 @@
 {
-  "name": "frontend-checklist",
+  "name": "final-checklist",
   "description": "Front-end checklist of a branch for checking it by hand: one item per new behaviour on screen, each with what to do and what to expect, published as a page where items are ticked off — a manual testing and QA aid.",
   "version": "1.0.0",
   "author": {
     "name": "IbrahimDekkush",
     "url": "https://github.com/JashIbra"
   },
-  "homepage": "https://github.com/JashIbra/frontend-checklist",
+  "homepage": "https://github.com/JashIbra/final-checklist",
   "keywords": [
     "claude-code",
     "claude-code-plugin",

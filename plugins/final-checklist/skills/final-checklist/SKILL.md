@@ -1,6 +1,6 @@
 ---
-name: frontend-checklist
-description: Front-end checklist of a branch for checking it by hand — what a person sees and presses on the screens of the app and the admin panel; items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /frontend-checklist, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
+name: final-checklist
+description: Front-end checklist of a branch for checking it by hand — what a person sees and presses on the screens of the app and the admin panel; items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /final-checklist, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
 ---
 
 # Front-end checklist of a branch
@@ -44,7 +44,7 @@ asks for one.
 
 ## Markdown, page, publishing
 
-The list is written to `.claude/plans/<branch-name>-frontend-checklist.md` of the working copy, `/` in the branch name
+The list is written to `.claude/plans/<branch-name>-final-checklist.md` of the working copy, `/` in the branch name
 written as `-` (git-ignored; never force-add it):
 
 ```markdown
@@ -62,8 +62,8 @@ Note: build, server, accounts, preconditions.
 Then build the page into the session's scratchpad:
 
 ```bash
-python3 ~/.claude/skills/frontend-checklist/build_check_page.py <list.md> <scratchpad>/frontend-checklist.html \
-  ~/.claude/skills/frontend-checklist/check_template.html "<repository>-<branch>-check"
+python3 ~/.claude/skills/final-checklist/build_check_page.py <list.md> <scratchpad>/final-checklist.html \
+  ~/.claude/skills/final-checklist/check_template.html "<repository>-<branch>-check"
 ```
 
 Publish it with the Artifact publishing tool (`icon: "checklist"`, title «Проверка <фича>»).
