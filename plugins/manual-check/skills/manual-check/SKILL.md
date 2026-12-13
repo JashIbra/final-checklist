@@ -1,0 +1,86 @@
+---
+name: manual-check
+description: Checklist for checking a branch or feature by hand — items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /manual-check, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
+---
+
+# Manual-check checklist of a branch
+
+The owner walks through this list with the app in hand, before a merge. So every item must be something the
+branch really brought to the screen, and doable without reading the code. The list and the reply are in Russian.
+
+`reference-example.md` in this folder is the approved sample. Copy its shape.
+
+## Source of the items
+
+1. `git fetch`, then `git log --reverse --no-merges origin/develop..<branch>` and the diff of **every** commit.
+   Never a Trello card or a spec: they describe what was wanted, including things the branch did not touch.
+2. Before publishing, name for every item the commit that introduces it. An item without a commit is removed.
+
+## What gets an item
+
+- One item = one new behaviour on screen. Two items about the same behaviour are joined. Nothing that already
+  worked before the branch: the owner asks «а разве раньше не было?» and has the item removed.
+- Left out: fixes that came from code review (faster loading, a focus ring, a shared string), refactors, tests, and
+  any section «что не должно измениться». The owner checks what the feature was made for, nothing else.
+- Left out too: dark theme, Arabic/RTL, D-pad, rotation, loading and empty states — unless the branch was made for
+  exactly that. The owner had such items removed and called them «банальные».
+
+## Item shape
+
+- Heading: two to five words naming what is checked.
+- «Сделать:» one or two sentences with concrete data — which account, which school, which number to type.
+- «Ожидается:» what is seen on screen, with exact texts.
+- Screens, tabs, buttons and texts are named as the UI shows them, taken from the Russian string resources and put
+  in «». Never a code name: the owner looks for the words on the screen.
+
+Sections go by screen or by flow, in the order a person walks through them. When the branch touches both the app and
+the admin panel, section titles start with «Приложение:» / «Админка:».
+
+The note under the title names what is needed: the build (branch and short commit of the tip), the server, the
+accounts, and any precondition (for example «удалить приложение, подсказка показывается один раз»).
+
+One page per repository side that is checked by hand: the client; the backend only when the owner asks.
+
+## Markdown, page, publishing
+
+The list is written to `.claude/plans/<branch-name>-manual-check.md` of the working copy, `/` in the branch name
+written as `-` (git-ignored; never force-add it):
+
+```markdown
+# Проверка <фича>
+
+Note: build, server, accounts, preconditions.
+
+## Section
+
+1. Heading
+   Сделать: …
+   Ожидается: …
+```
+
+Then build the page into the session's scratchpad:
+
+```bash
+python3 ~/.claude/skills/manual-check/build_check_page.py <list.md> <scratchpad>/manual-check.html \
+  ~/.claude/skills/manual-check/check_template.html "<repository>-<branch>-check"
+```
+
+Publish it with the Artifact publishing tool (`icon: "checklist"`, title «Проверка <фича>»).
+
+On every later change: update the markdown, rebuild, and republish the **same** artifact with the **same**
+localStorage key — a new link or a new key loses the owner's ticks. In a new session, find the artifact by its title.
+Ticks belong to item positions (`s1`, `s2`, …), so add new items at the end of the page where possible, and say in
+the reply when an insertion or removal has shifted ticked items.
+
+After publishing, show the Artifacts pane, not the local HTML file: the local preview is always light and its
+counter shows «0 из 0».
+
+## Reply in the chat
+
+The link and one line: how many items and which sections. The list itself is not pasted into the chat.
+
+## Rules that stay
+
+- Only the owner ticks checkboxes: a tick means he saw it himself.
+- Moving the list into a Trello card is the `trello-card` skill, section «A manual-check checklist that already
+  exists as a page».

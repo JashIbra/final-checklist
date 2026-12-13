@@ -1,0 +1,19 @@
+{
+  "name": "manual-check-marketplace",
+  "owner": {
+    "name": "IbrahimDekkush",
+    "url": "https://github.com/JashIbra"
+  },
+  "plugins": [
+    {
+      "name": "manual-check",
+      "source": "./plugins/manual-check",
+      "description": "Manual-check checklist of a branch, built from its commits and published as a page with checkboxes.",
+      "version": "1.0.0"
+    }
+  ],
+  "metadata": {
+    "description": "A Claude Code skill that turns a branch's commits into a tickable checklist for checking the app by hand.",
+    "version": "1.0.0"
+  }
+}

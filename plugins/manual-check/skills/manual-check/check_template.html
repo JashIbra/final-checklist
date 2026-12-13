@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --fg:#1b2420; --muted:#5d6b64; --line:#dde3df; --accent:#1f7a55; --done:#9aa8a1;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Space Grotesk","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a1;--line:#2b3531;--accent:#4cc28e;--done:#5d6b64;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a1;--line:#2b3531;--accent:#4cc28e;--done:#5d6b64;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.45;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+h1{font-family:var(--font-head);font-size:22px;margin:0;text-wrap:balance}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.count b{color:var(--accent)}
+h2{font-family:var(--font-head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+li label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+li input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+li input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.item-heading{font-weight:600}
+.item-fields{color:var(--muted);font-size:14px;min-width:0}
+li input:checked ~ span .item-heading,li input:checked ~ span .item-fields{color:var(--done);text-decoration:line-through}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+.item-fields b{font-weight:600;color:var(--fg)}
+.item-fields div{margin-top:3px}
+</style>
+</head><body>
+<div class="wrap">
+<header><h1>{{TITLE}}</h1><span class="count">Проверено <b id="checkedCount">0</b> из <span id="checkboxCount">0</span></span></header>
+<p class="note">{{NOTE}}</p>
+
+{{SECTIONS}}
+
+</div>
+<script>
+(function(){
+  var checkboxes=[].slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var storageKey='{{STORAGE_KEY}}';
+  var checkedByCheckboxId={};
+  try{checkedByCheckboxId=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(storageError){}
+  function showCheckedCount(){
+    document.getElementById('checkedCount').textContent=checkboxes.filter(function(checkbox){return checkbox.checked}).length;
+    document.getElementById('checkboxCount').textContent=checkboxes.length;
+  }
+  checkboxes.forEach(function(checkbox){
+    if(checkedByCheckboxId[checkbox.id])checkbox.checked=true;
+    checkbox.addEventListener('change',function(){
+      checkedByCheckboxId[checkbox.id]=checkbox.checked;
+      try{localStorage.setItem(storageKey,JSON.stringify(checkedByCheckboxId))}catch(storageError){}
+      showCheckedCount();
+    });
+  });
+  showCheckedCount();
+})();
+</script>
+</body></html>
