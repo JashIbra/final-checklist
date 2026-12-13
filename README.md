@@ -1,4 +1,4 @@
-# manual-check — a checklist for checking a branch by hand, for Claude Code
+# manual-check — a front-end checklist for checking a branch by hand, for Claude Code
 
 A Claude Code plugin and skill that turns the commits of a branch into a checklist for checking the app by hand.
 Every item is one new behaviour on screen: a short heading, what to do with concrete data, and what should be seen.

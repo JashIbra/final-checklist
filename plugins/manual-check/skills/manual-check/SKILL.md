@@ -1,6 +1,6 @@
 ---
 name: manual-check
-description: Checklist for checking a branch or feature by hand — items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /manual-check, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
+description: Front-end manual-check checklist of a branch — what a person sees and presses on the screens of the app and the admin panel; items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /manual-check, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
 ---
 
 # Manual-check checklist of a branch
@@ -39,7 +39,8 @@ the admin panel, section titles start with «Приложение:» / «Адм�
 The note under the title names what is needed: the build (branch and short commit of the tip), the server, the
 accounts, and any precondition (for example «удалить приложение, подсказка показывается один раз»).
 
-One page per repository side that is checked by hand: the client; the backend only when the owner asks.
+The list covers the client side: the app and the admin panel. A backend-only branch gets no such page unless the owner
+asks for one.
 
 ## Markdown, page, publishing
 
