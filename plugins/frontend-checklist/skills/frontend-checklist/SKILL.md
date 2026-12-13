@@ -1,9 +1,9 @@
 ---
-name: manual-check
-description: Front-end manual-check checklist of a branch — what a person sees and presses on the screens of the app and the admin panel; items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /manual-check, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
+name: frontend-checklist
+description: Front-end checklist of a branch for checking it by hand — what a person sees and presses on the screens of the app and the admin panel; items with «Сделать» and «Ожидается», published as a page with checkboxes. Use when the user types /frontend-checklist, or asks for "чеклист", "чек-лист проверки", "что чекнуть", "что проверить руками", "чеклист для клиента / бэкенда / админки", "список ручной проверки" for a branch or feature.
 ---
 
-# Manual-check checklist of a branch
+# Front-end checklist of a branch
 
 The owner walks through this list with the app in hand, before a merge. So every item must be something the
 branch really brought to the screen, and doable without reading the code. The list and the reply are in Russian.
@@ -44,7 +44,7 @@ asks for one.
 
 ## Markdown, page, publishing
 
-The list is written to `.claude/plans/<branch-name>-manual-check.md` of the working copy, `/` in the branch name
+The list is written to `.claude/plans/<branch-name>-frontend-checklist.md` of the working copy, `/` in the branch name
 written as `-` (git-ignored; never force-add it):
 
 ```markdown
@@ -62,8 +62,8 @@ Note: build, server, accounts, preconditions.
 Then build the page into the session's scratchpad:
 
 ```bash
-python3 ~/.claude/skills/manual-check/build_check_page.py <list.md> <scratchpad>/manual-check.html \
-  ~/.claude/skills/manual-check/check_template.html "<repository>-<branch>-check"
+python3 ~/.claude/skills/frontend-checklist/build_check_page.py <list.md> <scratchpad>/frontend-checklist.html \
+  ~/.claude/skills/frontend-checklist/check_template.html "<repository>-<branch>-check"
 ```
 
 Publish it with the Artifact publishing tool (`icon: "checklist"`, title «Проверка <фича>»).
@@ -83,5 +83,5 @@ The link and one line: how many items and which sections. The list itself is not
 ## Rules that stay
 
 - Only the owner ticks checkboxes: a tick means he saw it himself.
-- Moving the list into a Trello card is the `trello-card` skill, section «A manual-check checklist that already
-  exists as a page».
+- Moving the list into a Trello card is the `trello-card` skill, its section about a checklist that already
+  exists as a page.
