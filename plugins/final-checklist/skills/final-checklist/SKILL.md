@@ -25,6 +25,13 @@ branch really brought to the screen, and doable without reading the code. The li
   who does NOT see the thing, what is refused, which text or number is shown, what changes after the action.
   Why: 2026-12-15 the list of a school-transfer branch opened with «В меню есть пункт „Перевести в другую школу“»,
   right before the items that press it; the owner called it «банальный пункт» that only makes the list longer.
+- «Ожидается» holds only the result the action was made for: a rule, a text that informs or warns, data that changed.
+  Never how a control looks or reacts while it is used: «the chosen row is highlighted and ticked», «the window closes»,
+  «there are no radio circles», «a heading and a divider are shown», colours, places, sizes. The owner sees a broken
+  look himself the moment he presses. A branch that only changes the look of a screen gets one item naming the screen,
+  not an item per detail.
+  Why: 2026-12-15 an item said «Выбранная школа подсвечена и отмечена галочкой справа… окно закрывается»; the owner:
+  «само собой разумеющиеся вещи… зря трачу силы на чтение».
 - Left out: fixes that came from code review (faster loading, a focus ring, a shared string), refactors, tests, and
   any section «что не должно измениться». The owner checks what the feature was made for, nothing else.
 - Left out too: dark theme, Arabic/RTL, D-pad, rotation, loading and empty states — unless the branch was made for
