@@ -20,6 +20,11 @@ branch really brought to the screen, and doable without reading the code. The li
 
 - One item = one new behaviour on screen. Two items about the same behaviour are joined. Nothing that already
   worked before the branch: the owner asks «а разве раньше не было?» and has the item removed.
+- No item for a thing the next item cannot be done without: «the menu has the item X», «the button is there», «the
+  screen opens». The item that presses it proves it. An item stays only when it checks a rule a person could get wrong:
+  who does NOT see the thing, what is refused, which text or number is shown, what changes after the action.
+  Why: 2026-12-15 the list of a school-transfer branch opened with «В меню есть пункт „Перевести в другую школу“»,
+  right before the items that press it; the owner called it «банальный пункт» that only makes the list longer.
 - Left out: fixes that came from code review (faster loading, a focus ring, a shared string), refactors, tests, and
   any section «что не должно измениться». The owner checks what the feature was made for, nothing else.
 - Left out too: dark theme, Arabic/RTL, D-pad, rotation, loading and empty states — unless the branch was made for
