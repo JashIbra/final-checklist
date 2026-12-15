@@ -88,6 +88,14 @@ the reply when an insertion or removal has shifted ticked items.
 After publishing, show the Artifacts pane, not the local HTML file: the local preview is always light and its
 counter shows «0 из 0».
 
+## How the page folds
+
+A ticked item folds to its heading line, struck through; unticking it opens it again. A section whose items are all
+ticked folds to its title with a «Раскрыть» button. An unticked item never folds and never moves, so an item the owner
+could not check yet stays in sight while he goes on to the next ones. Do not reorder or hide unticked items.
+Why: 2026-12-15 the owner ticked the sections he had checked, skipped an item that waited for a new build, and asked
+that checked blocks close while the skipped item stays.
+
 ## Reply in the chat
 
 The link and one line: how many items and which sections. The list itself is not pasted into the chat.

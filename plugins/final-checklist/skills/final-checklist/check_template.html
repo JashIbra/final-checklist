@@ -24,7 +24,14 @@ li input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
 li input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .item-heading{font-weight:600}
 .item-fields{color:var(--muted);font-size:14px;min-width:0}
-li input:checked ~ span .item-heading,li input:checked ~ span .item-fields{color:var(--done);text-decoration:line-through}
+li input:checked ~ span .item-heading{color:var(--done);text-decoration:line-through}
+li input:checked ~ span .item-fields{display:none}
+h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h2 button{font:inherit;letter-spacing:0;text-transform:none;font-size:13px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+h2 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2.section-checked{color:var(--done)}
+h2.section-checked:not(.section-opened) + ul{display:none}
+[hidden]{display:none !important}
 .note{color:var(--muted);font-size:13px;margin-top:10px}
 .item-fields b{font-weight:600;color:var(--fg)}
 .item-fields div{margin-top:3px}
@@ -47,15 +54,38 @@ li input:checked ~ span .item-heading,li input:checked ~ span .item-fields{color
     document.getElementById('checkedCount').textContent=checkboxes.filter(function(checkbox){return checkbox.checked}).length;
     document.getElementById('checkboxCount').textContent=checkboxes.length;
   }
+  var sectionHeadings=[].slice.call(document.querySelectorAll('h2'));
+  function foldCheckedSections(){
+    sectionHeadings.forEach(function(sectionHeading){
+      var sectionCheckboxes=[].slice.call(sectionHeading.nextElementSibling.querySelectorAll('input[type=checkbox]'));
+      var isSectionChecked=sectionCheckboxes.every(function(checkbox){return checkbox.checked});
+      if(!isSectionChecked)sectionHeading.classList.remove('section-opened');
+      sectionHeading.classList.toggle('section-checked',isSectionChecked);
+      var openButton=sectionHeading.querySelector('button');
+      openButton.hidden=!isSectionChecked;
+      openButton.textContent=sectionHeading.classList.contains('section-opened')?'Свернуть':'Раскрыть';
+    });
+  }
+  sectionHeadings.forEach(function(sectionHeading){
+    var openButton=document.createElement('button');
+    openButton.type='button';
+    openButton.addEventListener('click',function(){
+      sectionHeading.classList.toggle('section-opened');
+      foldCheckedSections();
+    });
+    sectionHeading.appendChild(openButton);
+  });
   checkboxes.forEach(function(checkbox){
     if(checkedByCheckboxId[checkbox.id])checkbox.checked=true;
     checkbox.addEventListener('change',function(){
       checkedByCheckboxId[checkbox.id]=checkbox.checked;
       try{localStorage.setItem(storageKey,JSON.stringify(checkedByCheckboxId))}catch(storageError){}
       showCheckedCount();
+      foldCheckedSections();
     });
   });
   showCheckedCount();
+  foldCheckedSections();
 })();
 </script>
 </body></html>
