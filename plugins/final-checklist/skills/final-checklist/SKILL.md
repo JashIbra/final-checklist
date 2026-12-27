@@ -32,6 +32,13 @@ branch really brought to the screen, and doable without reading the code. The li
   not an item per detail.
   Why: 2026-12-15 an item said «Выбранная школа подсвечена и отмечена галочкой справа… окно закрывается»; the owner:
   «само собой разумеющиеся вещи… зря трачу силы на чтение».
+- Left out: everything a request or a test can check. A refusal of the server (a role on a kiosk, a missing field, a
+  wrong code), a field error, a failure without internet, a race, a draft that survives a restart. Check these yourself
+  before giving the list: send the request to the Dev server with the headers of that build, or name the test that covers
+  it, and say the result in the reply. The list keeps only what needs eyes and hands: a whole flow once, the camera, a
+  message that travels between two apps.
+  Why: 2026-12-24 a parent's list of 18 items asked the owner to sign in on a kiosk only to see a refusal; he said he
+  sees no point in checking by hand what one request shows. 8 items were left.
 - Left out: fixes that came from code review (faster loading, a focus ring, a shared string), refactors, tests, and
   any section «что не должно измениться». The owner checks what the feature was made for, nothing else.
 - Left out too: dark theme, Arabic/RTL, D-pad, rotation, loading and empty states — unless the branch was made for
