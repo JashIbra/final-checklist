@@ -6,7 +6,8 @@ description: Front-end checklist of a branch for checking it by hand — what a 
 # Front-end checklist of a branch
 
 The owner walks through this list with the app in hand, before a merge. So every item must be something the
-branch really brought to the screen, and doable without reading the code. The list and the reply are in Russian.
+branch really brought to the screen, and doable without reading the code. The list, the page and the reply are in the
+language the person writes to you in; the examples below are in Russian.
 
 `reference-example.md` in this folder is the approved sample. Copy its shape.
 
@@ -49,7 +50,7 @@ branch really brought to the screen, and doable without reading the code. The li
 - Heading: two to five words naming what is checked.
 - «Сделать:» one or two sentences with concrete data — which account, which school, which number to type.
 - «Ожидается:» what is seen on screen, with exact texts.
-- Screens, tabs, buttons and texts are named as the UI shows them, taken from the Russian string resources and put
+- Screens, tabs, buttons and texts are named as the UI shows them, taken from the string resources of the list's language and put
   in «». Never a code name: the owner looks for the words on the screen.
 
 Sections go by screen or by flow, in the order a person walks through them. When the branch touches both the app and
@@ -82,8 +83,12 @@ Then build the page into the session's scratchpad:
 
 ```bash
 python3 ~/.claude/skills/final-checklist/build_check_page.py <list.md> <scratchpad>/final-checklist.html \
-  ~/.claude/skills/final-checklist/check_template.html "<repository>-<branch>-check"
+  ~/.claude/skills/final-checklist/check_template.html "<repository>-<branch>-check" <language>
 ```
+
+`<language>` is the language of the list: `ru` and `en` are in `page_words.json` beside the script. For any other language
+write a JSON file in the scratchpad with the keys of `en` translated (`dir` is `rtl` for Arabic, Persian, Urdu, Hebrew) and
+pass its path. «Сделать» and «Ожидается» in the list are exactly the words of that file.
 
 Publish it with the Artifact publishing tool (`icon: "checklist"`, title «Проверка <фича>»).
 

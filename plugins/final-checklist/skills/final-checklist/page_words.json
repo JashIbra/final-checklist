@@ -1,0 +1,20 @@
+{
+  "ru": {
+    "lang": "ru",
+    "dir": "ltr",
+    "action": "Сделать",
+    "expectation": "Ожидается",
+    "checked_progress": "Проверено {checked} из {total}",
+    "expand": "Раскрыть",
+    "collapse": "Свернуть"
+  },
+  "en": {
+    "lang": "en",
+    "dir": "ltr",
+    "action": "Do",
+    "expectation": "Expected",
+    "checked_progress": "Checked {checked} of {total}",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  }
+}

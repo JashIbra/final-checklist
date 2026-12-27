@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{LANG}}" dir="{{DIR}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -37,8 +37,8 @@ h2.section-checked:not(.section-opened) + ul{display:none}
 .item-fields div{margin-top:3px}
 </style>
 </head><body>
-<div class="wrap">
-<header><h1>{{TITLE}}</h1><span class="count">Проверено <b id="checkedCount">0</b> из <span id="checkboxCount">0</span></span></header>
+<div class="wrap" lang="{{LANG}}" dir="{{DIR}}">
+<header><h1>{{TITLE}}</h1><span class="count">{{CHECKED_PROGRESS}}</span></header>
 <p class="note">{{NOTE}}</p>
 
 {{SECTIONS}}
@@ -48,6 +48,7 @@ h2.section-checked:not(.section-opened) + ul{display:none}
 (function(){
   var checkboxes=[].slice.call(document.querySelectorAll('input[type=checkbox]'));
   var storageKey='{{STORAGE_KEY}}';
+  var buttonWords={{BUTTON_WORDS}};
   var checkedByCheckboxId={};
   try{checkedByCheckboxId=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(storageError){}
   function showCheckedCount(){
@@ -63,7 +64,7 @@ h2.section-checked:not(.section-opened) + ul{display:none}
       sectionHeading.classList.toggle('section-checked',isSectionChecked);
       var openButton=sectionHeading.querySelector('button');
       openButton.hidden=!isSectionChecked;
-      openButton.textContent=sectionHeading.classList.contains('section-opened')?'Свернуть':'Раскрыть';
+      openButton.textContent=sectionHeading.classList.contains('section-opened')?buttonWords.collapse:buttonWords.expand;
     });
   }
   sectionHeadings.forEach(function(sectionHeading){

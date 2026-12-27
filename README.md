@@ -9,8 +9,8 @@ The list is published as a page with checkboxes, so it can be ticked off on a la
 - Old behaviour, code-review fixes, refactors and tests are left out.
 - The page (`build_check_page.py`, `check_template.html`) has sections by screen, a counter of checked items, and
   remembers the ticks in the browser.
-- `reference-example.md` is the approved sample list; the skill copies its shape. The sample is in Russian, and so
-  are the fixed words of the page and of the item shape.
+- `reference-example.md` is the approved sample list; the skill copies its shape. The sample is in Russian;
+  the list, the page and the reply are in the language you write in.
 - Needs `git` and `python3`.
 
 ## Install
