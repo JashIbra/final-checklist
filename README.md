@@ -22,6 +22,8 @@ The list is published as a page with checkboxes, so it can be ticked off on a la
 
 Or copy `plugins/final-checklist/skills/final-checklist/` into `~/.claude/skills/`.
 
+If the skill is useful to you, a star on [the repository](https://github.com/JashIbra/final-checklist) helps others find it.
+
 ## License
 
 See [LICENSE](LICENSE).
