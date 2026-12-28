@@ -62,8 +62,10 @@ One pass from top to bottom, with the same accounts and the same data, and nothi
 state, and what could be seen before it may be out of reach afterwards. So before writing the numbers, name for every
 item the state it needs and the state it leaves behind, then order:
 
-1. What can be checked only before an action comes before the item that does the action: cancelling, refusing, a wrong
-   input, a time that runs out, an empty state the branch was made for.
+1. Before the item that does the action stands only what the action makes impossible or costly to check: after it the
+   person would need another account, new data or an undo. Ask of every such item: «can he still check this afterwards,
+   with what he already has?». Yes → it does not go first; it stands after the main action, beside its neighbours by
+   meaning. A wrong input that is refused, for example, can usually be checked at any moment.
 2. Then the action itself, then everything that needs its result.
 3. What takes the result away comes last: disconnecting, deleting, blocking, a limit reached, anything that hides what
    the other items look at.
@@ -74,6 +76,8 @@ undoing an earlier item. Move that item first; another account stays only when t
 The note under the title names the state to start from.
 Why: 2026-12-29 a list first connected two accounts by a QR code and only then checked cancelling the same connection
 «with another student»; the owner would have had to set up one more student for one press of «cancel».
+The first correction then put a refused foreign code at number one, though it can be checked at any time: being checkable
+before the action is not a reason to go first.
 
 The note under the title names what is needed: the build (branch and short commit of the tip), the server, the
 accounts, and any precondition (for example «удалить приложение, подсказка показывается один раз»).
