@@ -53,8 +53,27 @@ language the person writes to you in; the examples below are in Russian.
 - Screens, tabs, buttons and texts are named as the UI shows them, taken from the string resources of the list's language and put
   in «». Never a code name: the owner looks for the words on the screen.
 
-Sections go by screen or by flow, in the order a person walks through them. When the branch touches both the app and
+Sections go by screen or by flow, in the order set by «The order of the items» below. When the branch touches both the app and
 the admin panel, section titles start with «Приложение:» / «Админка:».
+
+### The order of the items
+
+One pass from top to bottom, with the same accounts and the same data, and nothing set up twice. An action changes the
+state, and what could be seen before it may be out of reach afterwards. So before writing the numbers, name for every
+item the state it needs and the state it leaves behind, then order:
+
+1. What can be checked only before an action comes before the item that does the action: cancelling, refusing, a wrong
+   input, a time that runs out, an empty state the branch was made for.
+2. Then the action itself, then everything that needs its result.
+3. What takes the result away comes last: disconnecting, deleting, blocking, a limit reached, anything that hides what
+   the other items look at.
+4. What one state can show is checked together, before the state is left.
+
+The sign of a wrong order is an item that asks for «another student», «one more account», «sign out and in again» or for
+undoing an earlier item. Move that item first; another account stays only when the behaviour itself needs two.
+The note under the title names the state to start from.
+Why: 2026-12-29 a list first connected two accounts by a QR code and only then checked cancelling the same connection
+«with another student»; the owner would have had to set up one more student for one press of «cancel».
 
 The note under the title names what is needed: the build (branch and short commit of the tip), the server, the
 accounts, and any precondition (for example «удалить приложение, подсказка показывается один раз»).
@@ -94,7 +113,7 @@ Publish it with the Artifact publishing tool (`icon: "checklist"`, title «Пр�
 
 On every later change: update the markdown, rebuild, and republish the **same** artifact with the **same**
 localStorage key — a new link or a new key loses the owner's ticks. In a new session, find the artifact by its title.
-Ticks belong to item positions (`s1`, `s2`, …), so add new items at the end of the page where possible, and say in
+Ticks belong to item positions (`s1`, `s2`, …), so once he has ticked something add new items at the end of the page where possible, and say in
 the reply when an insertion or removal has shifted ticked items.
 
 After publishing, show the Artifacts pane, not the local HTML file: the local preview is always light and its
