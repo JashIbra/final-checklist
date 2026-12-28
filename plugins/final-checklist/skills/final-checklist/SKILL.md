@@ -58,26 +58,19 @@ the admin panel, section titles start with «Приложение:» / «Адм�
 
 ### The order of the items
 
-One pass from top to bottom, with the same accounts and the same data, and nothing set up twice. An action changes the
-state, and what could be seen before it may be out of reach afterwards. So before writing the numbers, name for every
-item the state it needs and the state it leaves behind, then order:
+**The rule: checking one item must not make the items after it harder to check.** Harder means that the person would
+need another account, new data, a wait or an undo that he would not have needed in another order.
 
-1. Before the item that does the action stands only what the action makes impossible or costly to check: after it the
-   person would need another account, new data or an undo. Ask of every such item: «can he still check this afterwards,
-   with what he already has?». Yes → it does not go first; it stands after the main action, beside its neighbours by
-   meaning. A wrong input that is refused, for example, can usually be checked at any moment.
-2. Then the action itself, then everything that needs its result.
-3. What takes the result away comes last: disconnecting, deleting, blocking, a limit reached, anything that hides what
-   the other items look at.
-4. What one state can show is checked together, before the state is left.
+For every item ask: «after it is done, which of the items below become harder?» Those move above it. An item that makes
+nothing harder and can be checked at any moment gets no special place: it stands beside its neighbours by meaning.
+So what an action takes away is checked before the action (cancelling a connection before connecting), and what takes
+away the result of the others comes last (disconnecting, deleting, blocking).
 
-The sign of a wrong order is an item that asks for «another student», «one more account», «sign out and in again» or for
-undoing an earlier item. Move that item first; another account stays only when the behaviour itself needs two.
-The note under the title names the state to start from.
+The sign of a broken rule is an item that asks for «another student», «one more account» or for undoing an earlier item.
+Another account stays only when the behaviour itself needs two. The note under the title names the state to start from.
 Why: 2026-12-29 a list first connected two accounts by a QR code and only then checked cancelling the same connection
-«with another student»; the owner would have had to set up one more student for one press of «cancel».
-The first correction then put a refused foreign code at number one, though it can be checked at any time: being checkable
-before the action is not a reason to go first.
+«with another student». The first correction put a refused foreign code at number one, though it can be checked at any
+moment and makes nothing harder. The owner then gave the rule above in his own words.
 
 The note under the title names what is needed: the build (branch and short commit of the tip), the server, the
 accounts, and any precondition (for example «удалить приложение, подсказка показывается один раз»).
