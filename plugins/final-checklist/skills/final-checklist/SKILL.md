@@ -66,11 +66,20 @@ nothing harder and can be checked at any moment gets no special place: it stands
 So what an action takes away is checked before the action (cancelling a connection before connecting), and what takes
 away the result of the others comes last (disconnecting, deleting, blocking).
 
+**Prove the order before publishing, and again after every change of the list.** Walk the finished list from top to bottom
+as the person will, and write beside each item (for yourself, not on the page) what it needs and what it uses up, cancels,
+finishes or hides: a connection, a record, a task, a time of day, an account. For everything used up, look through ALL
+items below for one that needs it. Found → move the item, or word it so that something is left («create two, cancel
+one, keep the other for the next items»). A changed order without this walk is not finished. When some items are already
+ticked, prefer the wording to the move.
+
 The sign of a broken rule is an item that asks for «another student», «one more account» or for undoing an earlier item.
 Another account stays only when the behaviour itself needs two. The note under the title names the state to start from.
 Why: 2026-12-29 a list first connected two accounts by a QR code and only then checked cancelling the same connection
 «with another student». The first correction put a refused foreign code at number one, though it can be checked at any
 moment and makes nothing harder. The owner then gave the rule above in his own words.
+The same day the reordered list still told him to cancel the task that the next two items needed: only the place he had
+named was looked at, the whole list was not walked. Hence the walk.
 
 The note under the title names what is needed: the build (branch and short commit of the tip), the server, the
 accounts, and any precondition (for example «удалить приложение, подсказка показывается один раз»).
