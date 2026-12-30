@@ -24,6 +24,8 @@ def read_page_words(language_or_file):
 page_words = read_page_words(sys.argv[5] if len(sys.argv) > 5 else 'ru')
 ACTION_LABEL = page_words['action']
 EXPECTATION_LABEL = page_words['expectation']
+# The marks of risk, the highest first, each with its meaning.
+RISKS = page_words['risks']
 
 
 def format_inline_markup(markdown_fragment):
@@ -48,7 +50,9 @@ def parse_checklist(markdown_text):
             sections.append({'title': line[3:].strip(), 'items': []})
             current_item = current_field_label = None
         elif item_match and sections:
-            current_item = {'heading': item_match.group(1).strip(), 'fields': {}}
+            risk_match = re.match('(' + '|'.join(map(re.escape, RISKS)) + r')\s+(.*)$', item_match.group(1).strip())
+            risk, heading = risk_match.groups() if risk_match else (None, item_match.group(1).strip())
+            current_item = {'risk': risk, 'heading': heading, 'fields': {}}
             sections[-1]['items'].append(current_item)
             current_field_label = None
         elif current_item and line[0].isspace() and field_match:
@@ -71,7 +75,25 @@ def parse_checklist(markdown_text):
             for label in (ACTION_LABEL, EXPECTATION_LABEL):
                 if not item['fields'].get(label, '').strip():
                     sys.exit(f'Item «{item["heading"]}» in section «{section["title"]}» has no «{label}:» text')
+    items = [item for section in sections for item in section['items']]
+    unmarked_headings = [item['heading'] for item in items if not item['risk']]
+    if unmarked_headings and len(unmarked_headings) < len(items):
+        sys.exit('Some items have a mark of risk and these have none: ' + '; '.join(unmarked_headings))
     return title, ' '.join(note_lines), sections
+
+
+def render_risk_mark(risk):
+    if not risk:
+        return ''
+    meaning = html.escape(RISKS[risk])
+    return f'<span class="risk" role="img" aria-label="{meaning}" title="{meaning}">{risk}</span> '
+
+
+def render_risk_legend(sections):
+    if not any(item['risk'] for section in sections for item in section['items']):
+        return ''
+    legend_rows = ''.join(f'<li><span aria-hidden="true">{risk}</span> {html.escape(meaning)}</li>' for risk, meaning in RISKS.items())
+    return f'<ul class="risks">{legend_rows}</ul>'
 
 
 def render_sections(sections):
@@ -87,7 +109,7 @@ def render_sections(sections):
             )
             item_rows.append(
                 f'<li><label><input type="checkbox" id="s{item_count}"><span>'
-                f'<div class="item-heading">{format_inline_markup(item["heading"])}</div>'
+                f'<div class="item-heading">{render_risk_mark(item["risk"])}{format_inline_markup(item["heading"])}</div>'
                 f'<div class="item-fields">{field_blocks}</div></span></label></li>'
             )
         rendered_sections.append('\n'.join([f'<h2>{format_inline_markup(section["title"])}</h2>', '<ul>', *item_rows, '</ul>']))
@@ -113,12 +135,13 @@ def build_check_page():
         'BUTTON_WORDS': json.dumps(button_words, ensure_ascii=False).replace('</', '<\\/'),
         'TITLE': html.escape(title, quote=False),
         'NOTE': format_inline_markup(note),
+        'RISK_LEGEND': render_risk_legend(sections),
         'SECTIONS': sections_html,
         'STORAGE_KEY': json.dumps(storage_key, ensure_ascii=False)[1:-1].replace("'", "\\'").replace('</', '<\\/'),
     }
     with open(template_path, encoding='utf-8') as template_file:
         template = template_file.read()
-    page = re.sub(r'\{\{(TITLE|NOTE|SECTIONS|STORAGE_KEY|LANG|DIR|CHECKED_PROGRESS|BUTTON_WORDS)\}\}', lambda match: placeholder_values[match.group(1)], template)
+    page = re.sub(r'\{\{(TITLE|NOTE|RISK_LEGEND|SECTIONS|STORAGE_KEY|LANG|DIR|CHECKED_PROGRESS|BUTTON_WORDS)\}\}', lambda match: placeholder_values[match.group(1)], template)
     with open(page_path, 'w', encoding='utf-8') as page_file:
         page_file.write(page)
     print(f'{item_count} items in {len(sections)} sections: {page_path}')

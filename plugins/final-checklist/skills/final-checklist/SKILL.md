@@ -53,6 +53,15 @@ language the person writes to you in; the examples below are in Russian.
 - Screens, tabs, buttons and texts are named as the UI shows them, taken from the string resources of the list's language and put
   in «». Never a code name: the owner looks for the words on the screen.
 
+- **The heading starts with the item's mark of risk**: `1. 🔴 Очистка на всех устройствах`. It says how carefully to check, by
+  what a person loses when the item is broken:
+  - 🔴 high, check with care: lost or deleted data, someone else's data, things that happen at the same moment.
+  - 🟡 medium, check the rule: who is told, when, what is shown.
+  - 🟢 low, one look is enough: a tap opens the right screen, a wording, a look.
+  Mark all items or none: the page builder refuses a half-marked list and shows the meaning of the marks at the top. A mark
+  never changes the order of the items, which follows only the rule below.
+  Why: 2026-12-30 the owner asked for the marks of the commit review here too, to see where to concentrate.
+
 Sections go by screen or by flow, in the order set by «The order of the items» below. When the branch touches both the app and
 the admin panel, section titles start with «Приложение:» / «Админка:».
 
@@ -108,7 +117,7 @@ Note: build, server, accounts, preconditions.
 
 ## Section
 
-1. Heading
+1. 🟡 Heading
    Сделать: …
    Ожидается: …
 ```
