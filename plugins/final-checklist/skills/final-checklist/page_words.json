@@ -8,9 +8,9 @@
     "expand": "Раскрыть",
     "collapse": "Свернуть",
     "risks": {
-      "🔴": "Высокий риск, проверить внимательно: потеря или удаление данных, доступ, одновременные события.",
-      "🟡": "Средний риск, проверить правило: кому, когда и что показано.",
-      "🟢": "Низкий риск, хватит одного взгляда: переходы, тексты, внешний вид."
+      "🔴": "Особое внимание: ошибка нанесёт большой урон, например пропадут данные или их увидит чужой человек.",
+      "🟡": "Среднее влияние: ошибку люди заметят, но данные останутся целы.",
+      "🟢": "Малое влияние: ошибка почти ничего не испортит."
     }
   },
   "en": {
@@ -22,9 +22,9 @@
     "expand": "Expand",
     "collapse": "Collapse",
     "risks": {
-      "🔴": "High risk, check with care: lost or deleted data, access, simultaneous events.",
-      "🟡": "Medium risk, check the rule: who, when and what is shown.",
-      "🟢": "Low risk, one look is enough: navigation, wording, looks."
+      "🔴": "Special attention: a mistake does great damage, for example data is lost or a stranger sees it.",
+      "🟡": "Medium impact: people notice a mistake, but no data is lost.",
+      "🟢": "Small impact: a mistake spoils almost nothing."
     }
   }
 }
