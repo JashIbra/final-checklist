@@ -11,7 +11,10 @@
       "🔴": "Особое внимание: ошибка нанесёт большой урон, например пропадут данные или их увидит чужой человек.",
       "🟡": "Среднее влияние: ошибку люди заметят, но данные останутся целы.",
       "🟢": "Малое влияние: ошибка почти ничего не испортит."
-    }
+    },
+    "evidence_checked": "✓ Проверил Claude",
+    "evidence_waits": "Claude: ещё не проверено",
+    "evidence_open": "Открыть снимок"
   },
   "en": {
     "lang": "en",
@@ -25,6 +28,9 @@
       "🔴": "Special attention: a mistake does great damage, for example data is lost or a stranger sees it.",
       "🟡": "Medium impact: people notice a mistake, but no data is lost.",
       "🟢": "Small impact: a mistake spoils almost nothing."
-    }
+    },
+    "evidence_checked": "✓ Checked by Claude",
+    "evidence_waits": "Claude: not checked yet",
+    "evidence_open": "Open the picture"
   }
 }

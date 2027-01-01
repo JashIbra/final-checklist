@@ -153,6 +153,14 @@ could not check yet stays in sight while he goes on to the next ones. Do not reo
 Why: 2026-12-15 the owner ticked the sections he had checked, skipped an item that waited for a new build, and asked
 that checked blocks close while the skipped item stays.
 
+## Walking the list yourself
+
+Right after publishing, offer to walk the list yourself: the server of the branch on the person's own computer, the build of
+the branch on a device of theirs, a picture of every step on the page. `self-check.md` in this folder holds the whole way:
+how to offer it, how to learn the way this project runs and write it down for the next time, what to copy first, how to
+walk, how the pictures get under the items, what to put back. Read it before the offer and follow it after a yes. When
+the person has asked for the walk already, start it without the offer.
+
 ## Reply in the chat
 
 The link and one line: how many items and which sections. The list itself is not pasted into the chat.
@@ -160,5 +168,6 @@ The link and one line: how many items and which sections. The list itself is not
 ## Rules that stay
 
 - Only the owner ticks checkboxes: a tick means he saw it himself.
+  What you have checked yourself stands under the item as a line with pictures, never as a tick.
 - Moving the list into a Trello card is the `trello-card` skill, its section about a checklist that already
   exists as a page.
